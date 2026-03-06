@@ -67,6 +67,13 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>
                         ` : ''}
 
+                        ${test.clinicalCases ? `
+                        <div class="clinical-cases-block">
+                            <h4>🧠 Casos Clínicos y Ejercicios Prácticos</h4>
+                            ${test.clinicalCases}
+                        </div>
+                        ` : ''}
+
                         <div class="expert-block">
                             <div class="expert-avatar">👨‍🏫</div>
                             <div class="expert-content">

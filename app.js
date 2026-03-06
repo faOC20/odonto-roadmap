@@ -57,23 +57,31 @@ document.addEventListener('DOMContentLoaded', () => {
                             </div>
                             <div class="info-block interpretation">
                                 <h4>📊 Interpretación de Valores</h4>
-                                <p>${test.interpretation}</p>
+                                <div class="values-list">${test.interpretation.split('\n').map(line => line.trim() ? `<p>${line}</p>` : '').join('')}</div>
                             </div>
                         </div>
+
+                        ${test.extendedContent ? `
+                        <div class="extended-content-block">
+                            ${test.extendedContent}
+                        </div>
+                        ` : ''}
 
                         <div class="expert-block">
-                            <div class="expert-avatar">👨‍⚕️</div>
+                            <div class="expert-avatar">👨‍🏫</div>
                             <div class="expert-content">
-                                <h4>El Profesor Dice:</h4>
-                                <p>"${test.expertNotes}"</p>
+                                <h4>Clase Magistral:</h4>
+                                <p>${test.expertNotes}</p>
                             </div>
                         </div>
 
-                        <div class="books-block">
-                            <h4>Literatura Recomendada</h4>
-                            <ul>
-                                ${test.books.map(b => `<li>${b}</li>`).join('')}
-                            </ul>
+                        <div class="footer-grid">
+                            <div class="books-block">
+                                <h4>📚 Bibliografía y Consulta</h4>
+                                <ul>
+                                    ${test.books.map(b => `<li>${b}</li>`).join('')}
+                                </ul>
+                            </div>
                         </div>
                     </div>
                 `;

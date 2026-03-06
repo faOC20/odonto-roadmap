@@ -1,126 +1,214 @@
 const guideData = [
   {
     id: "biometria",
-    title: "Biometría Hemática (Hemograma Completo)",
+    title: "Módulo I: Hemato-Oncología y Biometría Hemática Aplicada",
     icon: "🩸",
-    description: "El estudio básico por excelencia. Nos da una fotografía general del estado sistémico del paciente, dividiéndose en tres series principales: roja, blanca y plaquetaria.",
+    description: "Este es el cimiento de tu práctica quirúrgica. No solo buscamos números, buscamos entender la capacidad de respuesta, defensa y reparación del paciente odontológico.",
     items: [
       {
-        subtitle: "Serie Roja (Eritrocitos, Hemoglobina, Hematocrito)",
-        function: "Evalúa la capacidad de transporte de oxígeno en la sangre. Esencial para advertir anemias.",
-        interpretation: "Hb Normal: 12-16 g/dL (mujeres), 14-18 g/dL (hombres). Si la Hb < 10 g/dL, las cirugías electivas deben posponerse a menos que sean emergencias por el riesgo de mala cicatrización y oxigenación.",
-        expertNotes: "Imagina que los eritrocitos son los camiones de reparto de oxígeno. Si tienes pocos, los tejidos que vas a cortar (encía, hueso) no recibirán el 'material' para repararse. Si voy a hacer una extracción compleja y el paciente está anémico, el riesgo de alveolitis seca y retraso en la cicatrización se dispara. Además, si usamos anestésicos con vasoconstrictor, la hipoxia tisular localizada empeora.",
-        books: ["'Medicina en Odontología Manejo Dental de Pacientes con Enfermedades Sistémicas' - José Luis Castellanos", "Fisiología Médica de Guyton y Hall (para entender la hematopoyesis)"]
+        subtitle: "Serie Roja: Más allá de la Anemia (Transporte y Cicatrización)",
+        function: "Evaluación integral de Eritrocitos (RBC), Hemoglobina (Hb), Hematocrito (Hto) e Índices Eritrocitarios (VCM, HCM, CHCM).",
+        interpretation: `
+          • Hemoglobina (Hb): Varones (14-18 g/dL), Mujeres (12-16 g/dL). 
+          • Hematocrito (Hto): Varones (42-52%), Mujeres (37-47%). 
+          • VCM (Volumen Corpuscular Medio): 80-100 fL. Ayuda a clasificar anemias en microcíticas (deficiencia de hierro) o macrocíticas (déficit de B12/ácido fólico).
+        `,
+        expertNotes: `
+          Dr. Colega, como recién graduado debes saber esto: La hemoglobina no solo transporta oxígeno, es el combustible de la cicatrización. 
+          Si tienes una Hb < 10 g/dL, el colágeno no se va a sintetizar correctamente. ¡Ojo con las anemias crónicas en pacientes de la tercera edad! 
+          Una anemia microcítica no tratada puede ocultar una pérdida sanguínea GI crónica. Si vas a realizar una cirugía de implantes o una exodoncia compleja, la hipoxia tisular puede llevarte a una alveolitis segura o incluso a un retraso en la osteointegración. 
+          Pregunta siempre por síntomas de astenia o palidez en mucosas antes de abrir el paquete de laboratorio.
+        `,
+        extendedContent: `
+          <h4>Conceptos Maestros para el Odontólogo:</h4>
+          <ul>
+            <li><b>Anemia Microcítica Hipocrómica:</b> Generalmente por ferropenia. En boca verás glositis atrófica (lengua lisa) y queilitis angular.</li>
+            <li><b>Anemia Macrocítica:</b> Déficit de B12/Folatos. Común en pacientes vegetarianos estrictos o con gastritis crónica. ¡Riesgo de estomatitis aftosa recurrente!</li>
+            <li><b>Poliglobulia:</b> Exceso de eritrocitos. Sangre muy viscosa. Cuidado con el riesgo de trombosis post-quirúrgica.</li>
+          </ul>
+        `,
+        books: ["'Hematología Clínica' - Rodak", "'Medicina Bucal' - Castellanos (Cap. 3)"]
       },
       {
-        subtitle: "Serie Blanca (Leucocitos)",
-        function: "Evalúa el estado inmunológico y la presencia de infecciones agudas o crónicas.",
-        interpretation: "Normal: 4,000 - 10,000 cel/mm³. Leucocitosis (>10,000) sugiere infección aguda, inflamación o leucemia. Leucopenia (<4,000) indica inmunosupresión o infecciones virales severas.",
-        expertNotes: "Colega, los leucocitos son tu ejército. Si un paciente viene con 15,000 leucocitos, ya está peleando una guerra en algún lado (infección aguda). Si le operas, podrías diseminar la infección o tener una respuesta tórpida. Por el contrario, si tiene 2,000, está indefenso; una simple profilaxis puede causarle una bacteriemia fatal si no das cobertura antibiótica previa.",
-        books: ["'Patología Estructural y Funcional' - Robbins y Cotran", "'Microbiología y de Infecciones Odontológicas' - Marsh y Martin"]
+        subtitle: "Serie Blanca: El Cuadro Inmune y la Bacteriemia",
+        function: "Recuento total de Leucocitos y diferencial (Neutrófilos, Linfocitos, Monocitos, Eosinófilos, Basófilos).",
+        interpretation: `
+          • Leucocitos Totales: 4,500 - 11,000 /mm³.
+          • Neutrófilos (55-70%): Los primeros en llegar a la infección dental.
+          • Linfocitos (20-40%): Elevados en infecciones virales o crónicas.
+          • Eosinófilos (1-4%): Elevados en alergias o parasitosis.
+        `,
+        expertNotes: `
+          Aquí es donde decides si recetas antibiótico o si mandas al paciente a urgencias. 
+          Si ves Neutrofilia (>70%) con "Desviación a la izquierda" (presencia de bandas/cayados), tienes una infección bacteriana aguda SEVERA drenando. 
+          ¡IMPORTANTE!: Si ves Leucopenia (< 4,000) en un paciente que parece sano, cuidado con leucemias agudas o VIH. 
+          En odontología, la neutropenia severa (< 500) es una contraindicación ABSOLUTA para cualquier procedimiento invasivo por riesgo de sepsis fulminante.
+        `,
+        extendedContent: `
+          <h4>Análisis Profundo por Célula:</h4>
+          <ul>
+            <li><b>Desviación a la Izquierda:</b> Significa que la médula ósea está soltando "soldados inmaduros" porque la infección (flemón, angina de Ludwig) sobrepasó las defensas.</li>
+            <li><b>Linfocitosis:</b> Sospecha de origen viral. Si es marcada y ves petequias en paladar, piensa en Mononucleosis Infecciosa.</li>
+            <li><b>Eosinofilia:</b> Si vas a usar materiales nuevos (biomateriales) y el paciente tiene eosinófilos altos, investiga alergias previas.</li>
+          </ul>
+        `,
+        books: ["'Inmunología Celular y Molecular' - Abbas", "'Clinical Hematology' - Wintrobe"]
       },
       {
-        subtitle: "Plaquetas (Trombocitos)",
-        function: "Evalúa la hemostasia primaria (formación del tapón plaquetario inicial).",
-        interpretation: "Normal: 150,000 - 450,000 cel/mm³. Trombocitopenia leve (50k-150k): Precaución. < 50,000: Riesgo de hemorragia espontánea post-extracción. < 20,000: NUNCA hacer cirugía ambulatoria.",
-        expertNotes: "Las plaquetas son los ladrillos de tu dique. Sin ellas, no hay coágulo primario. Si un paciente toma aspirina a dosis cardiológicas, el número de plaquetas será normal, pero *no funcionan bien*. El recuento plaquetario te da la cantidad, pero la función te la da el tiempo de sangrado de Ivy. ¡Siempre pregunta qué medicamentos toma el paciente!",
-        books: ["'Tratamiento odontológico del paciente bajo tratamiento médico' - Little y Falace"]
+        subtitle: "Serie Plaquetaria: Hemostasia Primaria",
+        function: "Recuento de Trombocitos (Plaquetas).",
+        interpretation: `
+          • Normal: 150,000 - 450,000 /mm³.
+          • Trombocitopenia: < 150,000.
+          • Riesgo Quirúrgico: < 50,000 (Hemorragia post-exodoncia severa).
+        `,
+        expertNotes: `
+          Grábate esto: El número no lo es todo. Puedes tener 200,000 plaquetas, pero si el paciente toma Aspirina (antiagregante), esas plaquetas son inútiles por 7 a 10 días. 
+          Si un paciente tiene < 100,000 plaquetas, usa medidas hemostáticas locales de refuerzo como celulosa oxidada o esponjas de colágeno. 
+          Nunca olvides preguntar por púrpuras o equimosis espontáneas.
+        `,
+        extendedContent: `
+          <h4>La Trampa de los Antiagregantes:</h4>
+          <ul>
+            <li><b>Aspirina/Clopidogrel:</b> No bajan el número de plaquetas, bajan su *calidad*. El examen indicado aquí es el Tiempo de Sangrado.</li>
+            <li><b>Trombocitosis:</b> (>500,000) Riesgo de eventos tromboembólicos. Cuidado en cirugías largas.</li>
+          </ul>
+        `,
+        books: ["'Tratamiento Odontológico' - Little & Falace", "'Harrison Principios de Medicina Interna'"]
       }
     ]
   },
   {
     id: "coagulacion",
-    title: "Tiempos de Coagulación (Hemostasia Secundaria)",
+    title: "Módulo II: Hemostasia Secundaria y Manejo de Hemorragias",
     icon: "⏱️",
-    description: "Evalúan la cascada de la coagulación. Son mandatorios antes de cualquier cirugía oral, especialmente en pacientes con enfermedades hepáticas o que toman anticoagulantes.",
+    description: "La cascada de coagulación determina si tu post-operatorio será una llamada de emergencia a las 3 AM o un éxito clínico.",
     items: [
       {
-        subtitle: "Tiempo de Protrombina (TP) y el INR",
-        function: "Examina la Vía Extrínseca y Común de la coagulación (Factores I, II, V, VII, X). Ideal para monitorear pacientes en tratamiento con inhibidores de vitamina K (Warfarina/Cumarina).",
-        interpretation: "TP Normal: 11-15 segundos. INR Normal: 0.8 - 1.2. Para cirugía dental en pacientes anticoagulados, el INR debe ser ≤ 3.0 (algunas escuelas aceptan hasta 3.5 para procedimientos menores).",
-        expertNotes: "Aquí está uno de los grandes cocos de la cirugía bucal. El INR fue creado para que los tiempos estén estandarizados a nivel mundial. Si un paciente toma Warfarina y su INR está en 4, ¡ni se te ocurra tocarlo con un bisturí!, sangrará como grifo abierto. Tampoco suspendas tú el medicamento; llama a su cardiólogo. Muchas veces podemos hacer exodoncias simples con INR de 2.5 usando medidas hemostáticas locales (esponjas de fibrina, sutura, ácido tranexámico).",
-        books: ["'Cirugía Bucal' - Cosme Gay Escoda", "'Secretos de la Cirugía Oral y Maxilofacial' - Moore"]
+        subtitle: "Tiempo de Protrombina (TP) e INR",
+        function: "Evalúa la vía extrínseca y común. Crucial para pacientes con patología hepática o Warfarina.",
+        interpretation: `
+          • TP Normal: 11-13.5 segundos.
+          • INR (International Normalized Ratio): 
+            - Normal: 0.8 - 1.2
+            - Rango terapéutico (Anticoagulados): 2.0 - 3.0
+        `,
+        expertNotes: `
+          Como nuevo odontólogo, el INR será tu mejor amigo. Si un paciente viene por una cirugía y su INR está en 3.5 o más, NO LO TOQUES. 
+          Para una exodoncia simple, un INR de hasta 2.5 es manejable con buena sutura y presión. 
+          Nunca, repito, NUNCA suspendas la anticoagulación sin consultar al cardiólogo. El riesgo de un infarto/ACV por suspender el fármaco es mayor que el riesgo de sangrado local que tú puedes controlar.
+        `,
+        extendedContent: `
+          <h4>Protocolo en Paciente Medicado:</h4>
+          <ul>
+            <li><b>Warfarina/Acenocumarol:</b> Pide el INR máximo 24-48 horas antes de la cita. Los valores cambian rápido con la dieta (Vitamina K).</li>
+            <li><b>Nuevos Anticoagulantes (Rivaroxabán, Apixabán):</b> ¡Cuidado! Estos NO alteran el INR. Se manejan por tiempo de última toma (suspensión temporal bajo supervisión médica).</li>
+          </ul>
+        `,
+        books: ["'Cirugía Oral y Maxilofacial' - Peterson", "'Journal of the American Dental Association (JADA) guidelines'"]
       },
       {
-        subtitle: "Tiempo de Tromboplastina Parcial Activado (TTPa)",
-        function: "Examina la Vía Intrínseca y Común (Factores I, II, V, VIII, IX, X, XI, XII). Utilizado frecuentemente para pacientes hemofílicos o en terapia con Heparina no fraccionada.",
-        interpretation: "Normal: 25 - 35 segundos. Prolongado implica defectos en la vía intrínseca (pensemos en Hemofilia A o B, o enfermedad de Von Willebrand grave).",
-        expertNotes: "Si el TTPa sale volado (anormal) y el TP es normal, huele a hemofilia. ¿Por qué es importante? Porque en la hemostasia primaria (plaquetas) todo parecerá bien y el paciente dejará de sangrar inicialmente. ¡Pero a las 2 horas el coágulo se deshará y regresará con la boca llena de sangre! Evalúa esto siempre que haya historia de sangrados articulares o moretones inexplicables.",
-        books: ["'Hematología en la Práctica Clínica' - Hillman"]
+        subtitle: "Tiempo de Tromboplastina Parcial (TTPa)",
+        function: "Evalúa la vía intrínseca. Detecta Hemofilias y deficiencias de factores VIII, IX, XI, XII.",
+        interpretation: "• Normal: 25 - 35 segundos. Si está prolongado > 10 segundos del control, sospecha deficiencia grave.",
+        expertNotes: `
+          El TTPa detecta las hemofilias. Si el paciente dice: "Doctor, cuando me corto tardo mucho en parar", y su TP/Plaquetas están bien, el problema está en la vía intrínseca. 
+          Si vas a realizar procedimientos en el suelo de la boca donde hay vasos importantes, un TTPa alterado puede causar un hematoma sublingual que comprometa la vía aérea (Angina de Ludwig falsa).
+        `,
+        extendedContent: `
+          <h4>Hemofilias en el Sillón:</h4>
+          <ul>
+            <li><b>Hemofilia A (Factor VIII) y B (Factor IX):</b> Requieren protocolos hospitalarios o administración de factores previo a la cita.</li>
+            <li><b>Enfermedad de Von Willebrand:</b> Es la más común de las deficiencias de coagulación. Afecta tanto plaquetas como TTPa. ¡Ojo con el sangrado gingival inexplicado!</li>
+          </ul>
+        `,
+        books: ["'Manual de Urgencias Médicas en Odontología' - Malamed"]
       }
     ]
   },
   {
-    id: "quimica_sanguinea",
-    title: "Química Sanguínea",
+    id: "glucosa",
+    title: "Módulo III: Metabolismo Glucémico y el Paciente Diabético",
     icon: "🧪",
-    description: "Análisis del plasma que en odontología nos interesa principalmente para evaluar el perfil glucémico (diabetes) y la función renal.",
+    description: "La diabetes es la enfermedad sistémica que más veces verás en consulta. El control glucémico es la diferencia entre el éxito y la necrosis ósea.",
     items: [
       {
-        subtitle: "Glucosa Sanguínea en Ayunas (GSA) y HbA1c",
-        function: "Diagnóstico y control del paciente diabético, vital en periodoncia, cirugía e implantología.",
-        interpretation: "Glucosa Normal: 70-100 mg/dL. Pre-diabetes: 100-125 mg/dL. Diabético: >126 mg/dL.\nHemoglobina Glucosilada (HbA1c): Refleja el promedio de glucosa de los últimos 3 meses. Normal < 5.7%. Controlado: < 7%. No controlado: > 8%.",
-        expertNotes: "Te hablaré claro: la diabetes y la periodontitis son como dos villanos aliados. Una diabetes descompensada (HbA1c > 8%) paraliza los neutrófilos, lo que causa infecciones severas. Si vas a poner un implante con un paciente con HbA1c de 9%, es como tirar tu dinero y el del paciente a la basura: el implante fracasará. Pide SIEMPRE HbA1c a tus pacientes diabéticos, la glucosa en ayunas puede mentir si el paciente comió pura lechuga el día anterior.",
-        books: ["'Periodontología Clínica e Implantología Odontológica' - Lindhe", "'ADA (American Dental Association) Guidelines on Diabetic Patients'"]
+        subtitle: "Glucosa en Ayunas vs. Hemoglobina Glucosilada (HbA1c)",
+        function: "Diagnóstico y monitoreo a corto y largo plazo.",
+        interpretation: `
+          • G. Ayunas (Normal): 70-100 mg/dL.
+          • Diabético Controlado: 80-130 mg/dL.
+          • HbA1c (Gold Standard):
+            - Normal: < 5.7%
+            - Controlado: < 7%
+            - Riesgo Quirúrgico: > 8% (Pésima cicatrización).
+        `,
+        expertNotes: `
+          Escúchame bien: Un paciente puede mentirte y no desayunar para que su glucosa en ayunas salga bien (Glucosa "de la foto"). Pero la HbA1c es el "video" de los últimos 3 meses. 
+          Si un paciente tiene HbA1c de 9%, sus leucocitos están "borrachos" de azúcar; no van a poder fagocitar bacterias. 
+          En periodoncia, si no controlas la glucosa, nunca vas a controlar la bolsa periodontal. Es una vía de dos sentidos: la infección bucal sube la glucosa, y la glucosa alta empeora la infección.
+        `,
+        extendedContent: `
+          <h4>Complicaciones en Odontología:</h4>
+          <ul>
+            <li><b>Candidiasis Sistémica:</b> Las infecciones fúngicas son el primer signo de diabetes no diagnosticada.</li>
+            <li><b>Xerostomía:</b> La poliuria drena líquidos, causando boca seca y riesgo de caries rampante.</li>
+            <li><b>Cicatrización:</b> El exceso de glucosa bloquea la síntesis de colágeno y la migración celular.</li>
+          </ul>
+        `,
+        books: ["'Diabetes and Oral Health' - American Diabetes Association", "'Periodontología de Carranza'"]
+      }
+    ]
+  },
+  {
+    id: "renol_hepatico",
+    title: "Módulo IV: Función Orgánica y Farmacología Terapéutica",
+    icon: "⚙️",
+    description: "Tu receta médica pasa por el hígado (metabolismo) y sale por el riñón (excreción). Si alguno falla, tu dosis normal se vuelve tóxica.",
+    items: [
+      {
+        subtitle: "Perfil Renal (Creatinina y Urea)",
+        function: "Evaluación de la Tasa de Filtrado Glomerular (TFG).",
+        interpretation: `
+          • Creatinina: 0.7 - 1.3 mg/dL.
+          • Urea: 15-45 mg/dL.
+          • BUN (Blood Urea Nitrogen): 7-20 mg/dL.
+        `,
+        expertNotes: `
+          ¿Por qué lo pedimos? Porque usamos AINEs (Ibuprofeno, Ketorolaco) constantemente. Los AINEs son NEFROTÓXICOS. 
+          Si un paciente tiene creatinina alta, sus riñones no están filtrando bien. Si le das dosis máxima de AINEs, puedes causarle una falla renal aguda. 
+          Además, en pacientes con Insuficiencia Renal, la urea alta en saliva se descompone en amoníaco, causando estomatitis urémica y mal sabor de boca.
+        `,
+        extendedContent: `
+          <h4>Ajuste de Fármacos:</h4>
+          <ul>
+            <li><b>Antibióticos:</b> Penicilinas y Cefalosporinas requieren ajuste de dosis si la depuración de creatinina es < 50 ml/min.</li>
+            <li><b>Evitar:</b> AINEs agresivos en nefropatías. Prefiere Paracetamol para dolor leve-moderado.</li>
+          </ul>
+        `,
+        books: ["'Farmacología Odontológica' - Yagiela", "'Brenner y Rector: El Riñón'"]
       },
       {
-        subtitle: "Urea y Creatinina (Perfil Renal)",
-        function: "Evaluar la función de los riñones y la tasa de filtración glomerular.",
-        interpretation: "Creatinina Normal: 0.6 - 1.2 mg/dL. Nitrógeno Ureico en Sangre (BUN): 7 - 20 mg/dL.",
-        expertNotes: "A ver, futuro colega, ¿para qué quieres saber esto? Si un paciente tiene insuficiencia renal y le recetas Amoxicilina con Ácido Clavulánico cada 8 horas o Ibuprofeno de 600mg cada 8 horas, ¡puedes necrosar lo poco que le queda del riñón o intoxicarlo! Muchos fármacos odontológicos (AINEs, antibióticos) tienen excreción renal. Si estos valores están alterados, hay que ajustar la dosis según la Tasa de Filtrado Glomerular (TFG).",
-        books: ["'Farmacología General y Básica' - Goodman y Gilman", "'Farmacología en Odontología' - Tripathi"]
-      }
-    ]
-  },
-  {
-    id: "virales_hepaticas",
-    title: "Perfil Infeccioso / F. Hepática",
-    icon: "🦠",
-    description: "Pruebas críticas para la bioseguridad del personal y para el metabolismo de fármacos.",
-    items: [
-      {
-        subtitle: "Pruebas Serológicas (VIH, VHB, VHC)",
-        function: "Detección de patógenos de transmisión sanguínea. Solicitadas especialmente previo a cirugías mayores, en punciones accidentales o patología bucal de origen incierto.",
-        interpretation: "Reactivo / No reactivo. Si alguien es reactivo a VHB (HBsAg), su carga viral debe ser medida.",
-        expertNotes: "Es por tu seguridad y por el entendimiento de las manifestaciones bucales. Si tienes candidiasis pseudomembranosa atípica o un Sarcoma de Kaposi en boca, el VIH debe descartarse. Y cuidado con el Virus de la Hepatitis C (VHC) y B (VHB); son muchísimo más infecciosos que el VIH en una punción con aguja contaminada. Usa SIEMPRE instrumental estéril y vacúnate contra el VHB.",
-        books: ["'Enfermedades Infecciosas' - Mandell, Douglas y Bennett", "'Protocolos de Bioseguridad en Odontología - OMS'"]
-      },
-      {
-        subtitle: "Perfil Hepático (TGO/AST, TGP/ALT, Bilirrubinas)",
-        function: "Evaluar la capacidad del hígado para metabolizar fármacos y sintetizar factores de coagulación.",
-        interpretation: "Elevación de transaminasas (ALT, AST) sugiere daño hepatocelular. Bilirrubina alta sugiere ictericia/obstrucción biliar.",
-        expertNotes: "¿Dónde se metaboliza la Lidocaína (el anestésico más usado)? Exacto, en el hígado (citocromo P450). Si tu paciente tiene cirrosis avanzada o hepatitis aguda, no podrá metabolizar las amidas y causarás toxicidad sistémica. Además, recuerda que el hígado fabrica los factores de coagulación dependientes de Vitamina K (II, VII, IX, X). Hígado destruido = Sangrado incontrolable. ¡Ojo clínico con la esclerótica amarilla (ictericia)!",
-        books: ["'Medicina en Odontología' - Castellanos"]
-      }
-    ]
-  },
-  {
-    id: "ego",
-    title: "Examen General de Orina (EGO)",
-    icon: "🔬",
-    description: "Una prueba no invasiva que provee gran cantidad de información sobre el metabolismo celular y la función renal.",
-    items: [
-      {
-        subtitle: "Evaluación Físico-Química y Sedimento",
-        function: "Detección de patologías sistémicas silenciosas como nefropatías, diabetes o infecciones del tracto urinario severas.",
-        interpretation: "Glucosa en orina (Glucosuria): Ingesta masiva o diabetes. Proteínas (Proteinuria): Daño renal. Eritrocitos/Leucocitos: Infección o cálculos rernales.",
-        expertNotes: "Muchos odontólogos ignoran el EGO, pero es una mina de oro. Si notas en la historia clínica 'infecciones urinarias recurrentes' o si el EGO reporta bacterias +, debes tener mucho cuidado al prescribir antibióticos nefrotóxicos. Además, si hay glucosuria marcada pero tu paciente jura que no es diabético... ¡pues no lo sabe, pero lo es! Derívalo inmediatamente.",
-        books: ["'Diagnóstico Clínico y Tratamiento' - Papadakis & McPhee"]
-      }
-    ]
-  },
-  {
-    id: "oseo",
-    title: "Metabolismo Óseo (Implantes)",
-    icon: "🦴",
-    description: "Exámenes especializados imprescindibles antes de iniciar grandes reconstrucciones maxilares o implantología avanzada.",
-    items: [
-      {
-        subtitle: "Niveles de Vitamina D (25-OH), Calcio y Fósforo",
-        function: "Determina si el paciente tiene los elementos necesarios para consolidar un injerto óseo o la osteointegración de un implante dental.",
-        interpretation: "Vitamina D normal: 30 - 100 ng/mL. Niveles < 20 ng/mL indican deficiencia grave. Calcio sérico: 8.5 a 10.2 mg/dL.",
-        expertNotes: "Implantólogo que no pide Vitamina D, está jugando a la ruleta rusa. Puedes tener la mejor técnica quirúrgica, la mejor marca de implantes, el mejor injerto... pero si el paciente está en hipovitaminosis D, no va a formar hueso maduro (osteoblastos deprimidos). Le darás la culpa al implante, pero la culpa es sistémica. Haz tu tarea: evalúa su matriz ósea antes de perforar.",
-        books: ["'Bone Augmentation in Implant Dentistry' - Michael A. Pikos", "'Implantología Contemporánea' - Carl Misch"]
+        subtitle: "Perfil Hepático (TGO, TGP y Bilirrubinas)",
+        function: "Evalúa integridad celular del hígado y capacidad de síntesis.",
+        interpretation: `
+          • TGP (ALT) / TGO (AST): Elevación indica daño (Hepatitis, Alcoholismo).
+          • Bilirrubina Total: > 2.0 mg/dL (Ictericia clínica).
+          • Albúmina: Refleja nutrición y síntesis de proteínas.
+        `,
+        expertNotes: `
+          El hígado lo es todo para nosotros: ahí se fabrican los factores de coagulación y ahí se metabolizan los anestésicos locales tipo Amida (Lidocaína, Articaína). 
+          Si el hígado está fallando (Cirrosis), la anestesia durará mucho más y será más tóxica. 
+          Fíjate en las escleras (los ojos). Si están amarillos, el paciente tiene bilirrubina alta: alto riesgo de sangrado y metabolismo lento.
+        `,
+        extendedContent: `
+          <h4>Interacción con Anestésicos:</h4>
+          <ul>
+            <li><b>Lidocaína/Mepivacaína:</b> Se metabolizan vía citocromo P450. En falla hepática severa, reduce la dosis a la mitad.</li>
+            <li><b>Articaína:</b> Es de elección en falla hepática leve, ya que se metaboliza mayormente por esterasas plasmáticas y no solo en el hígado.</li>
+          </ul>
+        `,
+        books: ["'Medicina Interna para Odontólogos' - Rose & Kaye"]
       }
     ]
   }
